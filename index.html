@@ -2,7 +2,15 @@
 <html lang="vi"><head><meta charset="utf-8">
 <title>Cố vấn mua nhà</title>
 <meta name="claude:search" content="App ghi chi tiêu và giữ kỷ luật tiết kiệm để mua nhà, dùng trên điện thoại. Ghi tiền chi mỗi ngày, hỏi có nên mua một món, chốt tiết kiệm từng tháng và xem tháng đủ tiền mua. Nền trắng, mảng xám xanh, điểm nhấn đỏ rượu. Còn gọi là sổ chi tiêu, budget tracker, savings goal tracker.">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#3f4f60">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Mua nhà">
+<link rel="apple-touch-icon" href="./apple-touch-icon.png">
+<link rel="icon" href="./icon-192.png">
+<link rel="manifest" href="./manifest.json">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700;900&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#161b21);--ink:light-dark(#1b232c,#eef1f4);--dim:light-dark(#586573,#a5b0bc);--line:light-dark(#d9dee4,#333d48);--field:light-dark(#eef1f4,#232b34);--slate:light-dark(#3f4f60,#2b3947);--wine:light-dark(#8c1d36,#f08a9d);--winebg:light-dark(#8c1d36,#8c1d36)}
@@ -36,10 +44,10 @@ label.ck{display:flex;gap:10px;align-items:center;min-height:44px;color:var(--in
 .bar{height:10px;border-radius:5px;background:var(--field);overflow:hidden;margin-top:6px}.bar i{display:block;height:100%;background:light-dark(#3f4f60,#9fb0c1)}.bar i.hot{background:var(--winebg)}
 .ver{font-size:44px;font-weight:900;line-height:1.05;margin:20px 0 6px}.bad{color:var(--wine)}
 .acts{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
-nav{flex:none;border-top:1px solid var(--line);background:var(--bg);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+nav{padding-bottom:env(safe-area-inset-bottom,0px);flex:none;border-top:1px solid var(--line);background:var(--bg);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 nav a{display:grid;place-items:center;min-height:56px;color:var(--dim);text-decoration:none;font-weight:500;font-size:15px;border-top:3px solid transparent;margin-top:-1px}nav a.on{color:var(--wine);border-color:var(--wine)}
 #sync{flex:none;font-size:13px;text-align:center;padding:4px 12px;background:var(--field);color:var(--ink)}#sync.err{background:var(--winebg);color:#fff}
-#toast{position:fixed;left:12px;right:12px;bottom:74px;max-width:500px;margin:auto;background:#1b232c;color:#fff;border-radius:10px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;min-height:52px;border:1px solid #55626f}#toast span{flex:1}#toast button{color:#fff;border:0;background:none;font-weight:700;min-height:44px;min-width:44px}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(74px + env(safe-area-inset-bottom,0px));max-width:500px;margin:auto;background:#1b232c;color:#fff;border-radius:10px;padding:8px 8px 8px 16px;display:flex;align-items:center;gap:10px;min-height:52px;border:1px solid #55626f}#toast span{flex:1}#toast button{color:#fff;border:0;background:none;font-weight:700;min-height:44px;min-width:44px}
 [hidden]{display:none!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style></head><body>
@@ -83,13 +91,15 @@ nav a{display:grid;place-items:center;min-height:56px;color:var(--dim);text-deco
 <label for="g-g"><span id="g-g-l"></span><input type="range" id="g-g" min="-20" max="20" step="1" value="0"></label>
 <p class="dim">Hai thanh này chỉ để thử, không đổi kế hoạch đã lưu và không phải dự báo.</p>
 <details id="g-set"><summary style="min-height:44px;font-weight:700;font-size:20px;margin-top:20px;cursor:pointer">Sửa số liệu kế hoạch</summary><p class="dim">Đơn vị triệu đồng, trừ dòng ghi khác.</p><form id="f-cfg" autocomplete="off"><div class="two" id="cfg"></div><button class="go" id="b-cfg">Lưu số liệu</button></form></details>
-<h2>Sao lưu</h2><button class="alt" id="b-copy" type="button">Sao chép dữ liệu</button><p class="dim" style="margin-top:8px">Dán vào Ghi chú để giữ một bản riêng.</p></div>
+<h2>Sao lưu</h2><button class="alt" id="b-copy" type="button">Sao chép dữ liệu</button><p class="dim" style="margin-top:8px">Dán vào Ghi chú để giữ một bản riêng.</p>
+<form id="f-load" autocomplete="off"><label for="load">Nạp dữ liệu đã sao chép<input id="load" placeholder="Dán vào đây"></label><button class="alt">Nạp dữ liệu</button></form><p class="dim" style="margin-top:8px">Dữ liệu nạp vào sẽ thay dữ liệu đang có.</p></div>
 </section>
 </main>
 <div id="toast" hidden role="status"><span></span><button type="button" id="b-undo">Hoàn tác</button></div>
 <nav><a href="#hom-nay" class="on">Hôm nay</a><a href="#mua">Mua gì?</a><a href="#thang">Tháng</a><a href="#muc-tieu">Mục tiêu</a></nav>
 <script>
 {
+const solo=/(^|\.)github\.io$|^localhost$/.test(location.hostname);
 const $=i=>document.getElementById(i),pad=n=>String(n).padStart(2,'0');
 const el=(t,p,...k)=>{const e=document.createElement(t);for(const a in p||{})a in e?e[a]=p[a]:e.setAttribute(a,p[a]);e.append(...k.filter(x=>x!=null));return e};
 const vnd=n=>Math.round(n).toLocaleString('vi-VN')+' đ',tr=(n,d=1)=>n.toLocaleString('vi-VN',{maximumFractionDigits:d});
@@ -104,7 +114,8 @@ let base=LS.get('base',{}),box=LS.get('box',[]),db=null,uid=null,state='load',fa
 const all=c=>{const o={...(base[c]||{})};for(const b of box)if(b.c===c){if(b.d===null)delete o[b.i];else o[b.i]=b.d}return o};
 const cfg=()=>all('cfg').main||null,vals=c=>Object.entries(all(c)).map(([i,d])=>({...d,i}));
 const ref=(c,i)=>c==='cfg'?db.doc(`data/users/${uid}/cfg`):db.collection(`data/users/${uid}/lists/${c}`).doc(i);
-function put(c,i,d){box=box.filter(b=>!(b.c===c&&b.i===i&&!b.s));box.push({c,i,d,k:Date.now()+Math.random()});LS.set('box',box);draw();flush()}
+function put(c,i,d){if(solo){base[c]={...(base[c]||{})};if(d===null)delete base[c][i];else base[c][i]=d;fatal=LS.set('base',base)?'':'may';draw();sync();return}
+ box=box.filter(b=>!(b.c===c&&b.i===i&&!b.s));box.push({c,i,d,k:Date.now()+Math.random()});LS.set('box',box);draw();flush()}
 async function flush(){if(busy||!db||!uid)return sync();busy=true;sync();
  while(box.length){const b=box[0];b.s=1;try{const r=ref(b.c,b.i);b.d===null?await r.delete():await r.set(b.d);
    base[b.c]={...(base[b.c]||{})};if(b.d===null)delete base[b.c][b.i];else base[b.c][b.i]=b.d;
@@ -112,6 +123,9 @@ async function flush(){if(busy||!db||!uid)return sync();busy=true;sync();
   catch(e){delete b.s;state='wait';fatal=['invalid_argument','quota_exceeded'].includes(e&&e.code)?e.code:'';break}}
  busy=false;sync()}
 function sync(){const s=$('sync');s.className='';s.hidden=false;
+ if(solo){const days=(Date.now()-LS.get('backup',LS.get('first',Date.now())))/864e5;
+  if(fatal){s.className='err';s.textContent='Máy không cho lưu dữ liệu. Đừng ghi tiếp, tắt chế độ duyệt riêng tư rồi mở lại.'}
+  else if(cfg()&&days>30)s.textContent='Đã hơn 30 ngày chưa sao lưu. Vào Mục tiêu, bấm Sao chép dữ liệu.';else s.hidden=true;return}
  if(fatal){s.className='err';s.textContent='Chưa lưu được '+box.length+' mục. Số vẫn giữ trên máy này. Hãy sao chép dữ liệu ở Mục tiêu rồi báo Claude.'}
  else if(box.length)s.textContent=busy?'Đang lưu…':'Còn '+box.length+' mục chờ gửi, đang giữ trên máy này';
  else if(state==='load')s.textContent=cfg()?'Đang cập nhật…':'Đang mở dữ liệu…';
@@ -121,7 +135,8 @@ function take(c,snap,one){const o={};if(one){if(snap.exists)o.main=snap.data()}e
  if(snap.metadata.fromCache&&!Object.keys(o).length)return;base[c]=o;LS.set('base',base);if(!snap.metadata.fromCache){confirmed=true;state='ok'}draw();sync()}
 const gone=()=>{state='off';sync()};
 function subMonth(){const m=mon(today());if(!db||!uid||m===subM)return;unM&&unM();subM=m;unM=db.collection(`data/users/${uid}/lists/chi-${m}`).onSnapshot(s=>take('chi-'+m,s),()=>{subM='';gone()})}
-async function start(){const slow=setTimeout(()=>{if(state==='load')gone()},10000);
+async function start(){if(solo){confirmed=true;state='ok';if(!LS.get('first',0)&&!LS.set('first',Date.now()))fatal='may';try{navigator.storage?.persist?.()}catch{}try{navigator.serviceWorker?.register('./sw.js')}catch{}draw();sync();return}
+ const slow=setTimeout(()=>{if(state==='load')gone()},10000);
  try{const c=window.claude;if(!c||!c.use)throw 0;const[d,u]=await Promise.all([c.use('db'),c.use('user')]);if(!d||!u)throw 0;uid=await u.id();if(!uid)throw 0;db=d;
   db.doc(`data/users/${uid}/cfg`).onSnapshot(s=>take('cfg',s,true),gone);
   for(const n of['thang','cho'])db.collection(`data/users/${uid}/lists/${n}`).onSnapshot(s=>take(n,s),gone);
@@ -151,7 +166,7 @@ const cur=()=>vals('chi-'+mon(today())).filter(x=>x.d&&x.a>0);
 const barRow=(n,v,max,txt,hot)=>el('div',{style:'margin-bottom:14px'},el('div',{style:'display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap'},el('span',{},n),el('b',{},txt)),(()=>{const b=el('div',{className:'bar'}),i=el('i');i.style.width=Math.max(0,Math.min(100,max?v/max*100:0))+'%';if(hot)i.className='hot';b.append(i);return b})());
 function draw(){const c=cfg(),t=today(),items=cur();if(!$('day').value)$('day').value=t;$('day').max=t;
  for(const b of['b-ask','b-month'])$(b).disabled=!c;
- if(!c){$('t-msg').textContent=confirmed?'Mở Mục tiêu, nhập số liệu kế hoạch để bắt đầu.':'';if(confirmed)$('g-set').open=true;list(items);waits();return}
+ if(!c){$('t-msg').textContent=confirmed?'Mở Mục tiêu, nạp dữ liệu hoặc nhập số liệu kế hoạch để bắt đầu.':'';if(confirmed)$('g-set').open=true;list(items);waits();return}
  const s=dayState(c,items,t);$('t-label').textContent=s.left>=0?'Hôm nay còn được chi':'Hôm nay đã chi vượt';$('t-big').textContent=vnd(Math.abs(s.left));
  $('t-msg').textContent=s.left<0?(s.next===null?'Hết tháng. Phần vượt phải bù bằng tiền để dành thêm tháng sau.':`Dừng chi. Từ mai ${s.next<s.unit-1?'mỗi ngày chỉ còn':'về lại trần'} ${vnd(s.next)}.`):!s.any?'Chưa ghi khoản nào hôm nay. Không ghi thì không kiểm soát được.':`Đã chi ${vnd(s.spent)}. Hết phần còn lại là dừng.`;
  $('days').replaceChildren(...s.by.slice(1).map((v,i)=>{const n=i+1,e=el('i');e.style.height=Math.min(100,v/s.unit*50)+'%';e.className=(v>s.unit*1.0001?'over ':'')+(n===s.d?'now ':'')+(n>s.d?'next':'');e.title=n+': '+vnd(v);return e}));
@@ -207,7 +222,15 @@ $('f-month').onsubmit=e=>{e.preventDefault();const c=cfg(),m=$('m-sel').value,s=
 $('f-cfg').onsubmit=e=>{e.preventDefault();const o={};for(const[k,n,t]of F){const v=$('c-'+k).value;o[k]=t?v:num(v);if(t?!/^\d{4}-(0[1-9]|1[0-2])$/.test(v):isNaN(o[k])){toast('Sai ở ô: '+n+(t?' (ví dụ 2027-07)':''));$('c-'+k).focus();return}}
  const old=cfg();put('cfg','main',o);$('g-set').open=false;draw();toast('Đã lưu số liệu',old&&(()=>put('cfg','main',old)))};
 for(const i of['g-p','g-g'])$(i).addEventListener('input',()=>{const c=cfg();c&&goal(c)});
-$('b-copy').onclick=async()=>{const o={};for(const k of new Set([...Object.keys(base),...box.map(b=>b.c)]))o[k]=all(k);try{await navigator.clipboard.writeText(JSON.stringify({ngay:today(),...o}));toast('Đã sao chép')}catch{toast('Máy không cho sao chép')}};
+$('b-copy').onclick=async()=>{const o={};for(const k of new Set([...Object.keys(base),...box.map(b=>b.c)]))o[k]=all(k);try{await navigator.clipboard.writeText(JSON.stringify({ngay:today(),...o}));LS.set('backup',Date.now());sync();toast('Đã sao chép')}catch{toast('Máy không cho sao chép')}};
+const okCfg=c=>c&&F.every(([k,,t])=>t?/^\d{4}-(0[1-9]|1[0-2])$/.test(c[k]):Number.isFinite(c[k]));
+const okItem={chi:x=>x.a>0&&Number.isFinite(x.a)&&/^\d{4}-\d\d-\d\d$/.test(x.d)&&'dcs'.includes(x.c)&&x.c,thang:x=>Number.isFinite(x.s)&&Number.isFinite(x.b),cho:x=>Number.isFinite(x.a)&&Number.isFinite(x.due)&&typeof x.n==='string'};
+$('f-load').onsubmit=e=>{e.preventDefault();let o;try{o=JSON.parse($('load').value.replace(/[“”]/g,'"'))}catch{toast('Dữ liệu dán vào chưa đủ hoặc sai');return}
+ if(!okCfg(o?.cfg?.main)){toast('Không thấy số liệu kế hoạch trong phần đã dán');return}
+ const n={cfg:{main:Object.fromEntries(F.map(([k])=>[k,o.cfg.main[k]]))}};for(const k in o){const t=/^chi-\d{4}-\d\d$/.test(k)?'chi':/^(thang|cho)$/.test(k)?k:'';if(t&&o[k]&&typeof o[k]==='object')n[k]=Object.fromEntries(Object.entries(o[k]).filter(([,x])=>x&&okItem[t](x)))}
+ const names=[...new Set([...Object.keys(base),...box.map(b=>b.c)])],old=Object.fromEntries(names.map(k=>[k,all(k)]));
+ const apply=(to,from)=>{if(solo){base=to;fatal=LS.set('base',base)?'':'may';draw();sync();return}for(const k of new Set([...Object.keys(to),...Object.keys(from)]))for(const i of new Set([...Object.keys(to[k]||{}),...Object.keys(from[k]||{})]))if(JSON.stringify(to[k]?.[i])!==JSON.stringify(from[k]?.[i]))put(k,i,to[k]?.[i]??null)};
+ apply(n,old);$('load').value='';$('g-set').open=false;draw();toast('Đã nạp dữ liệu',()=>apply(old,n))};
 const tabs=['hom-nay','mua','thang','muc-tieu'];function route(){const h=location.hash.slice(1),t=tabs.includes(h)?h:'hom-nay';for(const x of tabs)$('s-'+x).classList.toggle('on',x===t);document.querySelectorAll('nav a').forEach(a=>{const on=a.hash==='#'+t;a.classList.toggle('on',on);on?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current')});$('main').scrollTop=0}
 document.querySelectorAll('nav a').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();try{history.replaceState(null,'',a.hash)}catch{}if(location.hash!==a.hash)location.hash=a.hash;route()}));addEventListener('hashchange',route);
 let seen=today();const wake=()=>{if(today()!==seen){if($('day').value===seen&&!edit)$('day').value=today();seen=today();subMonth()}draw();flush()};

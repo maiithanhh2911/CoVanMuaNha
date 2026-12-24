@@ -1,21 +1,27 @@
 # Cố vấn mua nhà
 
-App web ghi chi tiêu và giữ kỷ luật tiết kiệm để mua nhà, thiết kế cho điện thoại.
+App ghi chi tiêu và giữ kỷ luật tiết kiệm để mua nhà. Là PWA: cài lên iPhone có icon, mở toàn màn hình, chạy khi mất mạng.
+
+## Cài lên iPhone
+
+1. Mở trang app bằng Safari.
+2. Bấm Chia sẻ, chọn **Thêm vào MH chính**.
+3. Mở app **từ icon**, rồi mới nạp hoặc nhập số liệu ở mục **Mục tiêu**. Dữ liệu trong Safari và trong app từ icon là hai nơi khác nhau.
 
 ## Chức năng
 
 - **Hôm nay:** ghi khoản chi, xem còn được chi bao nhiêu trong trần ngày.
 - **Mua gì?:** nhập món và giá, app trả lời MUA, CHỜ hoặc KHÔNG.
 - **Tháng:** chốt tiền để dành, tính số phải bù khi hụt.
-- **Mục tiêu:** tính tháng đủ tiền mua nhà, thử giá nhà và giá vàng tăng giảm.
+- **Mục tiêu:** tính tháng đủ tiền mua nhà, sao lưu và nạp lại dữ liệu.
 
-## Cấu trúc
+## Dữ liệu
 
-Toàn bộ app nằm trong `index.html`, không cần cài đặt hay build.
+Dữ liệu chỉ nằm trên máy đang dùng, không gửi đi đâu. Xóa app là mất dữ liệu, nên sao lưu mỗi tháng.
+Kho mã này không chứa số liệu tài chính. Không đưa bản sao lưu lên đây.
 
-## Lưu dữ liệu
+## File
 
-- Chạy dưới dạng artifact trên claude.ai: dữ liệu lưu trong kho riêng của tài khoản (`db`, `user`), có bản tạm trên máy khi mất mạng.
-- Mở file ở nơi khác: không có kho này, dữ liệu chỉ nằm trong trình duyệt của máy đang dùng.
-
-Kho mã này không chứa số liệu tài chính. Không đưa bản "Sao chép dữ liệu" của app lên đây.
+- `index.html`: toàn bộ app
+- `manifest.json`, `icon-*.png`, `apple-touch-icon.png`: tên và icon khi cài
+- `sw.js`: chạy khi mất mạng. Khi đổi icon, tăng số ở `CACHE`
